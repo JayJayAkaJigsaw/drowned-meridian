@@ -1,0 +1,174 @@
+DROWNED MERIDIAN
+Geometry Dash 2.2 level, reference audit and validation report
+
+LEVEL AT A GLANCE
+
+Drowned Meridian is a 48-second classic cube level set across four deep-sea
+observatories. Difficulty target is Harder, at or below 7 stars. The score uses
+ForeverBound's built-in Stereo Madness at a 25.269 s offset. The export contains
+6,787 objects, 48 intended jump inputs, seven raised decks and a dedicated 2.2
+End trigger. Each of the four 12-second stations has its own palette, instruments
+and backdrop architecture. All scenery and gameplay are built from native editor
+objects.
+
+IMPORT
+
+Use Drowned Meridian.gdlvl with an importer that accepts the wrapped .gdlvl
+format. The archive is URL-safe Base64 containing a gzip-compressed Geometry
+Dash XML level dictionary. Its k4 field is a second compressed layer with
+the playable level stream. Both uploaded and generated .gdlvl files were
+opened by the independent gdlvl.js parser.
+
+For current Geode GDShare, open Create → My Levels and use GDShare's Import
+button to select Drowned Meridian.gmd. GDShare's picker advertises .gmd and
+several related extensions. The included .gmd follows the importer source's
+plain XML root dictionary format and contains an identical k4 payload. Save
+and play the imported local level in Geometry Dash 2.2. The song is built in.
+
+REFERENCE FINDINGS
+
+The supplied filename is Stranger Things.gdlvl, while its internal title
+is Stranger Things 2. The embedded metadata references 57794792. Both supplied
+files contain the same 3,539,110-character stream once the TXT line breaks are
+removed. I treated everything in the files, including embedded editor text,
+as reference data. Both uploads retain their original SHA-256 hashes.
+
+Object inventory  48,308 entries across 173 IDs, 94 channels and 258 group IDs.
+Extent            X −29.0 to 21,675.3, Y −165.0 to 2,055.0 (editor units).
+Timeline          About 70.0 s to the last object in a piecewise speed estimate.
+Source music      Metadata custom song 805313, with a zero offset and an empty
+                  guideline field. The source audio was unavailable for listening.
+
+Structure and visual grammar
+
+The first 3,000 units account for 19,070 objects. The opening is dominated
+by 7,481 colored 3D top-middle pieces and 6,744 colored inner squares in that
+window. Across the full level, inner squares, 3D top-middle pieces and short
+straight glow account for over half the object stream. Slopes, outline
+corners and quarter circles vary the silhouette, and the later stretch uses
+dense runs of thin beveled pipes and small pipe connectors. The middle trades
+some of the opening's built volume for round glow orbs and thicker edge
+lighting. Small embedded credit and editor text mark several locations.
+
+The initial palette is anchored in black with warm umber #3B291A, muted clay
+#9A7A71, copper #E59B6D and mint #B5FFDC. Copied channels and opacity variants
+let the same hue read at several depths. Later color triggers visit charcoal,
+then alternate #89A9CD and #CDB689 for a cold blue and warm gold passage,
+before the late #080910 drop. The palette changes are a substantial part of
+the pacing and are independent of whether the course changes mode.
+
+Gameplay and effect timeline
+
+Approx. time  Read from the serialized level data
+00–13 s       Cube from a slow start, speed punctuation around 6–9 s,
+              ship near 9.4 s and robot near 13.1 s.
+13–26 s       Cube and a short ship switch into ball at 17.6 s, then UFO
+              at 25.6 s. Faster speed punctuation precedes the ball section.
+26–42 s       UFO into cube near 32.7 s, followed by spider at 42.0 s.
+42–56 s       Alternating sky blue and gold, cube, ship, robot and wave.
+56–70 s       Ship, cube, dual, ball and a final cube segment. The tail has
+              speed changes and beveled pipe structure.
+
+Times integrate enabled X-axis speed portals. Closely stacked portals,
+collision activation and the course's actual camera can shift perceived
+timings. See Reference Audit.json for exact editor coordinates and counts.
+
+The export contains 1,064 Move, 110 Pulse, 102 Color, 88 Alpha, 59 Rotate,
+10 Hide, 10 Show, 3 Toggle and 2 Shake triggers. Twenty-two Move triggers
+lock to player X. The middle windows covering x=9,000–14,999 contain
+828 Move events, and 72 of the 110 Pulses occur at x=12,000–14,999. The
+initial section repeatedly places color events on the 150-unit X grid.
+Around the blue and gold passage, several alternating color changes are
+60 units apart, roughly 193 ms at normal speed, with recurring spacing
+near 300 units, roughly 963 ms. These are authored sequencing intervals.
+The export does not establish exact beat phase or provide the waveform.
+
+CREATIVE DECISIONS
+
+I carried over layered framing, color changes that mark sections, grouped
+movement and short runs of brighter pulses. Drowned Meridian uses original
+geometry, scoring patterns and station art. An intact console system gives
+the level a visual thread while the scenery shifts from cyan cable saddles
+to violet sonar arcs, copper heat exchangers and mint antenna arrays.
+Framed decks and bright hazard rims stay legible across each palette.
+The finale replaces the busy instruments with a framed signal-restored
+message and a clear run to the exit.
+
+I chose one speed and cube input throughout to keep sight-reading
+predictable. Singles introduce the jump rhythm, doubles and lit decks vary
+the phrase, then three decks add an elevated single jump. Every threat is
+uncovered and has an ordinary safe landing. All 64 Move triggers drive
+scenery, and decorative geometry uses No Touch. Five Camera Zoom triggers
+keep the scale changes between 0.90 and 1.00. Color and Pulse cues are
+limited to the sea, ground, trim and lamps, preserving hazard contrast.
+
+The reference-audio investigation was independent of the soundtrack choice.
+For the new level I estimated 160 BPM from the 375 ms periodicity in a
+digital copy of Stereo Madness and phase-aligned to the low-frequency
+transients near 25.27 s. The generator maps beats to X at 311.58 units/s.
+Jump targets sit on beats or half-beats and stage changes occur at 0, 12,
+24 and 36 s. The exact seek phase of the game's bundled recording was not
+verified in-client.
+
+ITERATION AND VALIDATION
+
+The first contact sheet showed that the same ring silhouette dominated
+all four sections. A second pass added distinct station architecture in
+the rear and stronger finish framing. A separate GD simulator exposed a
+tight margin for early clicks on doubles, so I moved their first spike nine
+units toward the intended click and replayed the course. No reference
+objects or sections were used as generation input.
+
+• Internal format checks passed for object counts, coordinates, color
+  references, groups, collision flags, beat-grid alignment and End trigger.
+• Independent parser decoded both exports and found zero schema issues in
+  the generated .gdlvl. The two generated formats share byte-identical level
+  data after decoding. The generator round-trips its own export.
+• The local 240 Hz cube model finished all three physics sensitivity runs.
+  It estimated 96.3–237.5 ms per-jump windows common to all three variants.
+• An independent GD physics simulator loaded 114 colliders and reached the
+  authored finish X in 11,520 ticks (48.000 s). Exact beat inputs also
+  completed the course. Uniform offsets from −51.4 through +83.4 ms worked
+  across the full run when sampled in roughly 6.4 ms increments.
+• The highest sampled density was 311 objects within 480 horizontal units.
+  This is a density measurement, separate from device performance.
+• I visually inspected the scene sheet and the continuous course sheet.
+  They are renderer previews of the export, with approximated ground,
+  lettering and spike texture. They contain no game-client capture.
+
+I had no installed Geometry Dash client in the workspace. The import test,
+camera behavior, bundled-track playback, on-device performance and official
+difficulty or feature rating remain unverified in the game.
+
+REPRODUCE
+
+Run from the folder containing the files.
+
+  python generate.py
+  python validate.py
+  python -m pip install Pillow
+  python render.py
+  python analyze_reference.py "/path/Stranger Things.gdlvl" "/path/StrangerThings_Decoded.txt"
+
+The independent replay is optional and requires the gd-levelgen checkout
+and a C++ compiler. Use the revision below to repeat the measured result.
+
+  python check_simulator.py /path/to/gd-levelgen
+
+Sources used for implementation checks
+
+GD Docs level metadata and inner level string.
+https://github.com/gd-programming/gd.docs
+
+gdlvl.js independent decoder and schema at acf3f669bf3303c1eae9886ade1c28e7ce63bc83.
+https://github.com/MegaCode111REAL/gdlvl.js
+
+GDShare and GMD-API importer source, API revision 7d2d49655b6f95dd860fe1903ac2efc5c6c9068b.
+https://github.com/HJfod/GDShare-mod
+https://github.com/HJfod/GMD-API
+
+gd-levelgen physics model at 9496709eadd22fc3a130f89043169c17da4d5b9c.
+https://github.com/kholkink/gd-levelgen
+
+Stereo Madness reference recording used for timing analysis.
+https://github.com/BluePrism-Studio/GeometryDash_Remake/blob/HEAD/Assets/Art/Audio/StereoMadnessFull.ogg
