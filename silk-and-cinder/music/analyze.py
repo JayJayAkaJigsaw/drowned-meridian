@@ -22,7 +22,7 @@ from scipy.ndimage import median_filter
 from scipy.signal import find_peaks
 
 ROOT = Path(__file__).resolve().parent
-SONG = 10008836
+SONG = 10003271
 CDN = "https://geometrydashfiles.b-cdn.net/music/"
 FS = 12000
 HOP = 60
@@ -107,7 +107,7 @@ def measure(cache):
             chroma[:,midi%12] += (pitched*weight).sum(axis=1)/weight.sum()
     chroma_clock = (np.arange(len(pitched))*hop_long+win_long/2)/FS
     bars = []
-    for bar in range(65):
+    for bar in range(round(duration/(4*beat))):
         a,b = bar*4*beat,(bar+1)*4*beat
         mask = (clock>=offset+a)&(clock<offset+b)
         power = np.mean(spec[mask]**2,axis=0)
@@ -123,7 +123,7 @@ def measure(cache):
 
     peaks = find_peaks(on,distance=9,prominence=.015)[0]
     events = []
-    for n in range(520):
+    for n in range(round(2*duration/beat)):
         target = n*beat/2
         local = peaks[abs(locals_[peaks]-target)<.057]
         if len(local):
@@ -159,7 +159,7 @@ def measure(cache):
     pitch.set_xlabel("Level time / seconds",color="#e9e5dc")
     pitch.set_ylabel("Pitch class",color="#e9e5dc")
     pitch.set_xlim(0,duration)
-    ax.set_title("Electric Butterfly  /  t+pazolite      •      score for Silk and Cinder",color="#f2e8d9",loc="left",size=13)
+    ax.set_title("Metamorphosis  /  Intersonic Sound      •      score for Silk and Cinder",color="#f2e8d9",loc="left",size=13)
     fig.savefig(ROOT/"score-study.png",dpi=145)
     plt.close(fig)
 

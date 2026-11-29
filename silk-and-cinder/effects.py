@@ -88,31 +88,31 @@ def hero_cues(cues):
 def scene_score(cues):
     # Gentle shifts of framing leave approaches to portals open.
     for beat, zoom, length in [(0,.96,0), (12,.99,7), (27,.91,5), (46,.88,5),
-                               (58,.96,3), (63,.91,2.5), (83,.96,5), (108,.89,4),
-                               (129,.94,5), (151,.89,7), (175,.94,5),
-                               (199,.87,8), (222,.94,8), (247,.87,8)]:
+                               (58,.96,3), (63,.91,2.5), (80,.96,5), (101,.89,4),
+                               (121,.94,5), (143,.89,7), (167,.94,5),
+                               (191,.87,8), (211,.94,8), (230,.87,8)]:
         cues.zoom(beat, zoom, length)
     # Graded halation in the kiln's far scenery, held out of the player layer.
     cues.fire(1, 2904,{196:0,197:6})
-    for beat, strength, length in [(156,.08,4),(166,.16,5),(184,.22,3),
-                                   (200,.10,4),(207,0,4)]:
+    for beat, strength, length in [(148,.08,4),(158,.16,5),(176,.22,3),
+                                   (192,.10,4),(199,0,4)]:
         cues.fire(beat,2920,{176:strength})
     # These channels carry only atmospheric art. Hazard colours stay independent.
     for beat in (6,17,25):
         cues.pulse(beat,14,"91B79E",.8,.35,2.4)
     for beat in (36,44,52):
         cues.pulse(beat,23,"D5E7EC",.55,.2,1.65)
-    # Let the 18.6 s rest pass in near stillness. Three quick pickup glints
+    # Three pickup glints at the end of the kite run
     # turn into a wide, slower ribbon of light on the drop.
     for beat in (61,62,63):
         cues.pulse(beat,26,"FFE6B6",.16,.08,.49)
-    for beat in (64,80,95,104):
+    for beat in (64,77,90,97):
         cues.pulse(beat,14,"B8AABD",.25,.15,2.1)
-    for beat in (114,120,128,139,146,155):
+    for beat in (106,112,120,131,138,147):
         cues.pulse(beat,26,"FFE3AF",.28,.24,1.45)
-    for beat in (160,166,172,180,183,188,195,202,204):
+    for beat in (152,158,164,172,175,180,187,194,196):
         cues.pulse(beat,20,"FFBE9D",.12,.18,1.2)
-    for beat in (208,216,232,246,255.5):
+    for beat in (200,206,218,229,237):
         cues.pulse(beat,23,"EBF6EF",.72,.2,2.4)
 
 
@@ -121,8 +121,8 @@ def airborne_marks(cues):
     level, score = cues.level, cues.score
     groups = [
         # beat positions of each independently travelling group of fibres
-        [5,14,24,30], [35,42,51,56,62], [68,77,86,99,109],
-        [116,125,134,145,153], [163,170,179,186,198,205], [211,221,233,241,250,256],
+        [5,14,24,30], [35,42,51,56,62], [67,75,82,93,102],
+        [108,117,126,137,145], [155,162,171,178,190,197], [202,210,219,225,232,237],
     ]
     for scene, beats in enumerate(groups):
         for index, beat in enumerate(beats):

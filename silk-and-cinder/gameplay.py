@@ -57,12 +57,12 @@ class Layout:
         x = self.score.x(self.score.bounds[section])
         # Collision starts at the left edge of a portal expanded by the player half-width.
         # Keep doorways tall enough for every legal approach, including the gravity ceiling.
-        self.put(oid,x+30,112,{13:1,129:4.5,128:1,24:3,25:4})
+        self.put(oid,x+30,112,{13:1,129:3,128:1,24:3,25:4})
         if SPEEDS[section] != SPEEDS[section-1]:
             sid = 202 if SPEEDS[section] > 320 else 201
-            self.put(sid,x+(40 if sid == 202 else 31),114,{13:1,129:7,128:1})
+            self.put(sid,x+(40 if sid == 202 else 31),114,{13:1,129:4,128:1})
         if section == 3:
-            self.put(10,x+49,115,{129:5})
+            self.put(10,x+49,115,{129:4})
 
     def nursery(self):
         x = self.at
@@ -78,7 +78,8 @@ class Layout:
         self.put(141,front+150,73)
         self.solid(x(.414)+53,0,140,38)
         self.spikes(x(.414)+148,1,38)
-        self.spikes(x(.493)+51,2)
+        self.solid(x(.486),0,68,22)
+        self.spikes(x(.486)+85,2)
         self.put(35,x(.545),3.75)
         self.spikes(x(.545)+61,4)
         # The floor shuttle rises during the approach, stays still through takeoff.
@@ -93,9 +94,9 @@ class Layout:
     def gallery(self):
         # A broad upward sweep, a shallow double slalom, then a low transition.
         score = [
-            (.048,85,145,67),(.123,148,121,41),(.184,202,118,62),
-            (.255,156,118,94),(.326,84,108,52),(.395,119,108,91),
-            (.455,175,112,42),(.529,201,115,74),(.60,139,108,55),
+            (.048,85,145,67),(.123,148,121,41),(.184,192,138,96),
+            (.245,170,124,56),(.332,78,116,90),(.403,104,132,55),
+            (.470,185,118,72),(.529,201,115,74),(.60,139,108,55),
             (.672,95,109,122),(.744,151,111,68),(.813,184,115,63),
             (.88,116,116,45),(.947,68,109,57),
         ]
@@ -118,21 +119,21 @@ class Layout:
         # Curtains alternately hang and rise. Flipping across the fibres is mandatory.
         chart=[(.079,False,82,3),(.162,True,116,2),(.245,False,98,3),
                (.319,True,66,2),(.390,False,124,2),(.455,True,58,3),
-               (.529,False,110,1),(.603,True,104,3),(.686,False,92,2),
+               (.529,False,110,1),(.620,True,74,2),(.710,False,125,3),
                (.765,True,65,2),(.849,False,117,3),(.93,True,77,2)]
         for pos,up,width,count in chart:
             x=self.at(pos)
             h=41 if count==3 else 32
             self.solid(x,180-h if up else 0,width,h)
             self.spikes(x+width/2-(count-1)*15,count,180-h if up else h,up)
-        self.saw(self.at(.569),88,.69)
+        self.saw(self.at(.563),72,.61)
 
     def atrium(self):
         # Successive 'arches' deliberately vary width; they cue long floats and short taps.
         chart=[(.041,122,154,48),(.111,176,121,49),(.19,130,110,84),
                (.256,66,106,41),(.321,108,106,57),(.393,178,113,74),
-               (.449,217,119,41),(.527,156,116,79),(.598,109,103,62),
-               (.673,77,102,50),(.746,134,109,86),(.82,196,118,60),
+               (.449,217,119,41),(.510,180,124,88),(.608,94,122,54),
+               (.668,73,111,92),(.746,134,109,86),(.82,196,118,60),
                (.891,143,116,51),(.949,96,124,51)]
         for i,(pos,y,gap,w) in enumerate(chart):
             x = self.at(pos)
@@ -157,8 +158,8 @@ class Layout:
         # Alternating high/low openings create held lines. Broader gaps allow a reversal inside.
         chart=[(.046,124,160,23),(.101,184,131,28),(.162,140,125,24),
                (.221,69,117,21),(.289,115,122,34),(.343,191,121,20),
-               (.414,145,116,31),(.483,77,118,26),(.545,125,115,23),
-               (.609,207,126,31),(.675,163,115,21),(.733,94,116,31),
+               (.414,145,116,31),(.475,91,129,54),(.550,158,137,42),
+               (.624,193,126,32),(.675,163,115,21),(.733,94,116,31),
                (.804,135,120,26),(.866,191,127,30),(.927,111,139,27)]
         for i,(pos,y,gap,w) in enumerate(chart):
             x = self.at(pos)
@@ -189,7 +190,8 @@ class Layout:
         self.put(35,x(.505),3.75)
         self.spikes(x(.505)+55,4)
         self.moving_deck(x(.592)+41,123,26,21,102)
-        self.spikes(x(.672)+58,3)
+        self.solid(x(.670),0,63,28)
+        self.spikes(x(.670)+88,2)
         self.solid(x(.737)+48,0,131,50)
         self.spikes(x(.737)+140,1,50)
         front=x(.846)+43

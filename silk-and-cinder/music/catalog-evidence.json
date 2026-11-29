@@ -1,26 +1,26 @@
 {
   "catalog_url": "https://geometrydashfiles.b-cdn.net/music/musiclibrary.dat",
-  "media_url": "https://geometrydashfiles.b-cdn.net/music/10008836.ogg",
+  "media_url": "https://geometrydashfiles.b-cdn.net/music/10003271.ogg",
   "catalog_revision": 114,
   "catalog_sha256": "0f2a5e0d7920cb4c01f4fb5faae0d6d29527ffd17cf46aeaab6e27bee840ff88",
   "song_record": [
-    "10008836",
-    "Electric Butterfly",
-    "10002663",
-    "5990493",
-    "289",
-    ".35."
+    "10003271",
+    "Metamorphosis",
+    "10001860",
+    "3198410",
+    "175",
+    ".20."
   ],
   "artist_record": [
-    "10002663",
-    "t+pazolite",
-    "http%3A%2F%2Fc-h-s.me",
-    "UCAfQ5CojppHVIiLwuRDBzTg"
+    "10001860",
+    "Intersonic Sound",
+    "https%3A%2F%2Fsoundcloud.com%2Fintersonicsound",
+    "UCuP-f1srnhDv7kMamrQMmOQ"
   ],
   "tags": [
-    "Electronic"
+    "Action"
   ],
-  "audio_sha256": "788a137dd8f49aba051bc2e994b093a489d37148339d630e671f9461d0d33bed",
+  "audio_sha256": "d7de2669b7ac4d88c0b0015a2692d54c9b6a5dda53af998ae8acd16d2e3d4e2d",
   "programs": [],
   "stream_groups": [],
   "streams": [
@@ -31,7 +31,7 @@
     }
   ],
   "format": {
-    "duration": "288.920590",
-    "size": "5990493"
+    "duration": "175.904422",
+    "size": "3198410"
   }
 }
