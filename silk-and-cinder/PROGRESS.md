@@ -1,7 +1,7 @@
-# Silk and Cinder overhaul
+# Silk and Cinder
 
-The first published release is preserved at tag silk-and-cinder-v1. The new 84.706-second score uses Metamorphosis by Intersonic Sound, ID 10003271, starting at 79.070 seconds. The revised six-mode playfield has a new complete 240 Hz solver route. Recreate it with python validation/find_route.py.
+The overhaul is built, rendered and packaged. The original release is preserved under the silk-and-cinder-v1 tag. The revised score uses Metamorphosis by Intersonic Sound at 79.070 s, with six game modes across 84.7 seconds. The final scene pass connected the windows into an arcade and added glass vaults, pylons and chimney-aligned smoke.
 
-Next: integrate the architecture and lighting, rebuild both exports, replay the decorated file, inspect representative preview frames, package and publish. Native playtesting remains outstanding.
+Both exports, the complete 240 Hz replay, low-detail replay, group/colour audit, ground seams, reference wrappers and independent object-schema check passed. The report is README.md. The renderer approximates the camera and omits the player and three shader controls. The outstanding external milestone is an in-game GDShare import and human playtest for feel, frame rate, music and difficulty.
 
-The decorated export now passes normal and low-detail replay after correcting the robot portal's capture height. Group and channel references, moving skins, ground seams and both file wrappers pass validation/audit.py. Reviewed the six-scene contact sheet and added architecture beneath the clerestory, glass vaults, sail pylons and connected chimney mouths. Refresh previews and package this build.
+To resume, enter silk-and-cinder and run the reproduction commands in README.md. After editing collisions regenerate validation/inputs.bin with python validation/find_route.py. Use music/analyze.py only when changing the recording. Build previews from the exported data and retain both formats in release.

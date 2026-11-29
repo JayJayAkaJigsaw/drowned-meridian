@@ -1,8 +1,8 @@
 # Silk and Cinder
 
-A silk moth's life passes through six hand-scored scenes in 84 seconds. The opening glass panes become paper kites, loom reeds become lantern wires, and kiln embers give way to wing markings. The moth’s dark outline and cream eyespots return at several scales as the adult emerges.
+A silk moth's life passes through six hand-scored scenes in 84.7 seconds. The opening glass panes become paper kites, loom reeds become lantern wires, and kiln embers give way to wing markings. The moth’s dark outline and cream eyespots return at several scales as the adult emerges.
 
-**Play** — Import `release/Silk and Cinder.gmd` through GDShare, or open the companion .gdlvl with a compatible importer. Download **Electric Butterfly** by **t+pazolite**, Music Library ID **10008836**, through Geometry Dash. All artwork, effects and collision geometry are native objects. Preview footage is silent.
+**Play** — Import `release/Silk and Cinder.gmd` through GDShare, or open the companion .gdlvl with a compatible importer. Download **Metamorphosis** by **Intersonic Sound**, Music Library ID **10003271** (song offset **79.070 s**), through Geometry Dash. All artwork, effects and collision geometry are native objects. Preview footage is silent.
 
 | Scene | Mode | Composition and play |
 |---|---|---|
@@ -19,9 +19,11 @@ DJade's original uses 94 color channels and 1,064 Move triggers. Its opening alo
 
 ## Verification and difficulty
 
-The cached 240 Hz simulation clears the exported collision course in normal and low detail. It uses 190 presses across six modes, with sustained flight control and a variable-height robot finale. Drowned Meridian used 48 intended cube jumps over 48 seconds and was human-rated about 2 stars. Input counts include the solver's control choices. In an additional test, nine of eighteen sampled presses caused a death within roughly a second when shifted by at least one tested amount up to 75 ms. The raw offset sets, input recording, per-mode times, object and trigger counts are in validation/. Target difficulty is Harder (6–7 stars). Actual difficulty, feel, native camera and shader behavior still need a human engine playtest; award quality remains an artistic goal.
+The export contains 53,001 native objects. Its 240 Hz completion recording clears all six modes in 84.708 seconds in both normal and low detail. The solver used 235 presses. Ten of eighteen sampled inputs had at least one tested timing shift of up to 75 ms that caused a collision. This is a feasibility check. The intended difficulty is Harder, and a native playtest is still needed to judge fairness, difficulty, camera behavior, shader rendering and frame rate.
 
-The renderer reads the exported k4 data, resolves object colors, layers, affine transforms and group animation, and can sample a local GD texture atlas. The sheets and video approximate the camera and omit the player, native postprocessing and audio. Each scene has two 1920×1080 studies. After reviewing the first sheet I added tapered woven bands to vary the skyline, staged a cocoon-to-adult progression at the finish and gave the moths an animated wing fold.
+Both formats carry identical compressed level data. Their wrappers match the corresponding Drowned Meridian exports. The audit checks group targets, color channels, ground interval coverage and the three moving collider assemblies. There are no spawn chains. The official Music Library catalog identifies the artist and track, and the CDN recording matches the catalog byte count. The selected passage moves from a quiet break at the glasshouse into a sustained rhythmic middle and a decaying finale. The 85 BPM pulse is charted at double time. Clerestory lighting uses measured attacks in alternate bars.
+
+The overhaul replaces paired ship gates with alternating open banks and bobbins, reshapes the ball, UFO and wave phrases, and adds stepped takeoffs for cube and robot. Brass trestles carry the machinery, suspension arms hold the cocoons, and connected window bays run behind the playfield. The camera can travel 960 editor units beyond either endpoint before the custom ground stops. The twelve stills and silent motion study are export-derived approximations with no player or native shaders. A Geometry Dash 2.2 client was unavailable for a live GDShare import or playtest.
 
 ## Reproduce
 
@@ -31,6 +33,7 @@ Run from silk-and-cinder, with Python 3.12. The parent generate.py supplies the 
 python build.py
 PYTHONPATH=tools/simulator python validate.py
 PYTHONPATH=tools/simulator python timing.py
+python validation/audit.py
 python render.py --video --fps 12 --atlas /path/to/GeometryDash/Resources
 ```
 
