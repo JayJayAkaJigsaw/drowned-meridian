@@ -387,7 +387,7 @@ def smoke(l,x,y,s,act,mirror):
 def moth(l,x,y,s,act,design=0,animate=True):
     """A silk moth cut from four patterned wings. Each forewing has a
     discal spot, scalloped fascia and a fan of pale radial veins."""
-    g=rig(l,'sway',act,x,y) if animate else None
+    g=rig(l,'flutter',act,x,y) if animate else None
     outer=[(4,5),(14,20),(34,31),(59,39),(85,47),(104,48),(102,37),
            (95,24),(85,15),(78,9),(72,12),(64,3),(57,4),(47,-1),(40,0),
            (32,-4),(24,-1),(10,-4)]
@@ -477,3 +477,29 @@ def build(l,score):
         radial(l,a+235,228,56,act,'disc' if act!=4 else 'eclipse')
     moth(l,score.xbounds[-1]-223,172,1.22,5,1)
     l.label(242,163,'SILK AND CINDER',.68,22,1)
+
+
+def silk_canopy(l,score):
+    """Dyed ribbons trace the same thread through the upper field of each plate."""
+    for act,(a,b) in enumerate(zip(score.xbounds,score.xbounds[1:])):
+        n=round((b-a)/1050)
+        for j in range(n):
+            x=a+(j+.41)*(b-a)/n
+            group=510+act
+            y=224+18*math.sin(j*1.8+act)
+            width=(143,197,124,168,133,224)[act]
+            line=bezier((x-width,y+26),(x-width*.37,y+64),
+                        (x+width*.24,y-43),(x+width,y+22),17)
+            lip=[(u,v+3+12*math.sin(math.pi*k/17)**2) for k,(u,v) in enumerate(line)]
+            l.poly(line+lip[::-1],(14,11,14,14,13,11)[act],-3,-83,group)
+            path(l,lip,1.1,17,-3,-82,group)
+            for k in range(2,16,2):
+                u,v=line[k]
+                path(l,[(u,v+1),(u+5,lip[k][1]-1)],.8,18,-3,-81,group)
+            if (j+act)%3==0:
+                radial(l,x+width*.62,y+13,36+6*(j%4),act,'eclipse' if act==4 else 'ring')
+    # Stages of emergence at the last turn are read across one continuous frame.
+    x=score.xbounds[-1]-660
+    cocoon(l,x,218,.86,5)
+    for k,(dx,dy,scale) in enumerate(((83,-4,.18),(170,7,.31),(265,-3,.46))):
+        moth(l,x+dx,218+dy,scale,5,k)

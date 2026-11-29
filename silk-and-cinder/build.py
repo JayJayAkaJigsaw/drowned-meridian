@@ -34,6 +34,7 @@ def build():
     score, level = Score(), Level()
     gameplay.build(level,score)
     scenery.build(level,score)
+    scenery.silk_canopy(level,score)
     structures.build(level,score)
     for i,t in enumerate(score.bounds[1:-1],1):
         for channel,hexcode in enumerate(PALETTES[i],10):

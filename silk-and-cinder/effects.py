@@ -96,7 +96,7 @@ def scene_score(cues):
     cues.fire(1, 2904,{196:0,197:6})
     for beat, strength, length in [(156,.08,4),(166,.16,5),(184,.22,3),
                                    (200,.10,4),(207,0,4)]:
-        cues.fire(beat,2920,{176:strength,10:length*cues.score.beat,30:SINE})
+        cues.fire(beat,2920,{176:strength})
     # These channels carry only atmospheric art. Hazard colours stay independent.
     for beat in (6,17,25):
         cues.pulse(beat,14,"91B79E",.8,.35,2.4)

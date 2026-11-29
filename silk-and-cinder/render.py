@@ -26,8 +26,8 @@ HERE = Path(__file__).resolve().parent
 CLASSES = {1:"square_01", 8:"spike_01", 10:"portal_01_front", 11:"portal_02_front",
            12:"portal_03_front",13:"portal_04_front",35:"bump_01",36:"ring_01",
            47:"portal_07_front", 67:"bump_02", 84:"ring_02", 111:"portal_08_front",
-           140:"bump_03", 141:"ring_03", 200:"boost_01_01",201:"boost_02_01",
-           202:"boost_03_01",203:"boost_04_01",660:"portal_13_front",745:"portal_15_front",
+           140:"bump_03", 141:"ring_03", 200:"boost_01_01",201:"boost_02",
+           202:"boost_03",203:"boost_04_01",660:"portal_13_front",745:"portal_15_front",
            1022:"ring_04",1331:"portal_16_front",1332:"bump_04",1333:"ring_05",
            1334:"boost_05_01",1594:"ring_06"}
 PRIMITIVES = {211,917,3621,693,914}
