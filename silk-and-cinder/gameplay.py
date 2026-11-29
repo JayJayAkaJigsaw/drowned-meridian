@@ -57,12 +57,12 @@ class Layout:
         x = self.score.x(self.score.bounds[section])
         # Collision starts at the left edge of a portal expanded by the player half-width.
         # Keep doorways tall enough for every legal approach, including the gravity ceiling.
-        self.put(oid,x+30,112,{13:1,129:3,128:1,24:3,25:4})
+        self.put(oid,x+30,112,{13:1,129:4.5,128:1,24:3,25:4})
         if SPEEDS[section] != SPEEDS[section-1]:
             sid = 202 if SPEEDS[section] > 320 else 201
-            self.put(sid,x+(40 if sid == 202 else 31),114,{13:1,129:4,128:1})
+            self.put(sid,x+(40 if sid == 202 else 31),114,{135:1,13:1,129:7,128:1})
         if section == 3:
-            self.put(10,x+49,115,{129:4})
+            self.put(10,x+49,115,{135:1,129:4})
 
     def nursery(self):
         x = self.at
@@ -101,7 +101,15 @@ class Layout:
             (.88,116,116,45),(.947,68,109,57),
         ]
         for i,(pos,y,gap,w) in enumerate(score):
-            self.glide_gate(self.at(pos),y,gap,w,i in (2,5,9))
+            x=self.at(pos)
+            if i in (3,8,11):
+                self.solid(x,y+gap/2,w,312-y-gap/2)
+                self.saw(x+w*.5,y-gap/2-16,.78)
+            elif i in (1,6):
+                self.solid(x,0,w,y-gap/2)
+                self.saw(x+w*.65,y+gap/2+13,.72)
+            else:
+                self.glide_gate(x,y,gap,w,i in (2,5,9))
         for pos,y,size in ((.207,74,.91),(.356,213,.98),(.55,84,.72),(.836,68,.96)):
             self.saw(self.at(pos),y,size)
 

@@ -89,6 +89,7 @@ class Level(legacy.Level):
         self.cues=[]
         self.channels={1000:PALETTES[0][0],1001:PALETTES[0][5],1002:PALETTES[0][5],
                        1004:'ffffff',1009:PALETTES[0][5],1003:PALETTES[0][5]}
+        self.channels[28] = "96a9a4"
         self.channels.update(dict(enumerate(PALETTES[0],10)))
 
     def add(self,oid,x,y,props=None):

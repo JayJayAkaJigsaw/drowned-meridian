@@ -148,6 +148,8 @@ FAMILIES=(garden,sailcloth,shuttle,lattice,firebrick,selvage)
 
 def ground(level,score):
     for act,(start,end) in enumerate(zip(score.xbounds,score.xbounds[1:])):
+        start -= 960 if act==0 else 0
+        end += 960 if act==5 else 0
         count=max(1,round((end-start)/210))
         for n in range(count):
             left=start+(end-start)*n/count
@@ -155,7 +157,7 @@ def ground(level,score):
             width=right-left
             mid=(left+right)/2
             # The opaque fill is segmented at the same joins as the decorative fascia.
-            level.rect(mid,-76,width+.25,152,INK,PLANE,-10)
+            level.rect(mid,-176,width+.25,352,INK,PLANE,-10)
             level.rect(mid,-99,width+.25,31,CHARCOAL,PLANE,-9)
             level.rect(mid,-10,width+.25,11,SHADOW,PLANE,-6)
             level.rect(mid,-4.5,width+.25,4,FABRIC,PLANE,-4)

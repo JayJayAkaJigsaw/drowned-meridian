@@ -178,5 +178,15 @@ def build(level, score):
     cues.fire(0,2899,{161:1,195:1})
     background_tracking(cues)
     scene_score(cues)
+    # Strike only the clerestory glass on the strongest detected attack in alternating bars.
+    import csv
+    from engine import BASE
+    with (BASE/'music/subdivisions.csv').open() as stream:
+        rows=list(csv.DictReader(stream))
+    for i in range(0,len(rows),16):
+        hit=max(rows[i:i+8],key=lambda row:float(row['relative_peak_strength']))
+        if hit['nearest_peak_level_seconds'] and float(hit['relative_peak_strength'])>.5:
+            t=float(hit['nearest_peak_level_seconds'])
+            cues.pulse(t/score.beat,28,"D5BFAC",.28,.16,1.65)
     airborne_marks(cues)
     hero_cues(cues)

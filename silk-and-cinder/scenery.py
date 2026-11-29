@@ -49,8 +49,8 @@ def rig(l,kind,act,x,y):
 def horizon(l,a,b,act):
     """Block printed skies, distant folded ridge lines, and low haze."""
     # Overscan for the camera on initiation and arrival.
-    left = a-300 if act==0 else a
-    right = b+420 if act==5 else b
+    left = a-960 if act==0 else a
+    right = b+960 if act==5 else b
     tile = 270
     samples = max(1, math.ceil((right-left)/tile))
     width = (right-left)/samples
@@ -126,9 +126,9 @@ def leaf(l,x,y,size,angle,side,c1,c2,z=-1,order=1,g=None):
 
 
 def mulberry(l,x,y,s,mirror=1,g=None):
-    pts=xf([(-125,-38),(-82,-13),(-43,-3),(-3,16),(42,28),(94,56)],x,y,s,mirror)
+    pts=xf([(-134,-y/s-4),(-133,-54),(-125,-38),(-82,-13),(-43,-3),(-3,16),(42,28),(94,56)],x,y,s,mirror)
     for i,(p,q) in enumerate(zip(pts,pts[1:])):
-        path(l,[p,q],(6.8-i*.9)*s,16,-1,7,g)
+        path(l,[p,q],max(1.4,8.6-i*.9)*s,16,-1,7,g)
     for u,v,size,angle,side in [(-96,-19,43,144,1),(-81,-10,31,107,1),
              (-62,-8,57,60,-1),(-46,-1,42,-45,1),(-29,4,38,120,1),
              (-2,16,48,-28,1),(12,19,31,82,-1),(27,23,43,48,-1),
@@ -317,7 +317,7 @@ def lightline(l,x0,x1,y,sag,act,n,serial):
         return y-sag*4*t*(1-t)
     g=510+act
     points=[(x0+(x1-x0)*i/16,height(i/16)) for i in range(17)]
-    path(l,points,2,13,-1,-10,g)
+    path(l,points,2,13,-1,-10)
     for i in range(n):
         t=(i+.52)/n
         x=x0+t*(x1-x0)
@@ -325,7 +325,7 @@ def lightline(l,x0,x1,y,sag,act,n,serial):
         # Hanging wire belongs to the static architecture. Its attachment sits over the pendulum.
         stem=(6,21,8,16)[(i+serial)%4]
         path(l,[(x,height(t)),(x,height(t)-stem)],1.4,16,-1,-8)
-        lantern(l,x,height(t)-stem-32*scale,scale,act,i+serial)
+        lantern(l,x,height(t)-stem-37*scale,scale,act,i+serial)
 
 
 def moonbridge(l,x,y,s):
@@ -439,6 +439,79 @@ def spray(l,x,y,s,mirror,c=14):
         l.ellipse(ex,ey,8*s,3.2*s,17,-1,-9,-mirror*math.degrees(a))
 
 
+def works(l,x,s,j,act,half):
+    """Support the illustrated subjects on the same plane as their feet and pivots."""
+    deck=(67,80-27*s,142-50*s if j%2 else 92,77-17*s,58,35)[act]
+    width=(145 if act==0 and j%3==2 else (118,115,115,124,108,104)[act])*s
+    g=511 if act==1 else None
+    def beam(u,v,w,h,c,order):
+        l.rect(u,v,w,h,c,-3 if g else -1,order,group=g)
+    beam(x,deck-4,width*2+10,8,16,-40)
+    beam(x,deck-2,width*2+10,2,14,-39)
+    for sign in (-1,1):
+        u=x+sign*(width-7)
+        beam(u,(deck-8)/2,7,deck,13,-41)
+        l.line(u,deck-8,x+sign*width*.5,7,3,13,-3 if g else -1,-42,g)
+    if act==2 and j%2==0:
+        for sign in (-1,1):
+            l.line(x+sign*32,deck,x,158,6,16,-1,-32)
+    if act in (2,3,5):
+        hook=x+(133 if act==2 else 0)
+        top=(212+49*.63 if act==2 else 148+37*s*1.48 if act==3 else 190+49*s)
+        if act==2 or act==3 and j%2 or act==5 and j%3==1:
+            l.line(hook-45,0,hook-45,top+24,4,13,-1,-35)
+            l.line(hook-45,top+24,hook,top+24,3,16,-1,-34)
+            l.line(hook-45,top,hook-15,top+24,2,16,-1,-35)
+            l.line(hook,top+24,hook,top,1.5,17,-1,-34)
+    # Clerestory windows: pointed glass, round fanlights and shuttered kiln vents.
+    # A continuous arcade carries the windows and their sills. Changes in roofline
+    # distinguish the bays without breaking the masonry at the adjoining ends.
+    roof=96+(4,12,24,10,15,2)[act]+8*math.sin(j*1.4)
+    wall=[(x-half,-14),(x-half,84),(x-half*.68,84),(x-half*.56,roof),
+          (x+half*.38,roof),(x+half*.49,84),(x+half,84),(x+half,-14)]
+    l.poly(wall,12,-3,-212)
+    path(l,wall[1:-1],2,14,-3,-211)
+    l.rect(x,18,half*2+.2,3,14,-3,-208)
+    # Wide scenes have a second architectural scale: scalloped glass vaults,
+    # lattice pylons, or a clerestory with pleated silk stretched between posts.
+    if j%3==1:
+        span=half*.93
+        gfar=500+act
+        if act in (0,3,5):
+            rib=bezier((x-span,112),(x-span*.56,325),(x+span*.56,325),(x+span,112),26)
+            path(l,rib,5,12,-3,-600,gfar)
+            path(l,[(u,v-6) for u,v in rib],1.4,14,-3,-599,gfar)
+            for k in range(3,24,4):
+                u,v=rib[k]
+                l.line(u,v,u-9,117,1.3,12,-3,-602,gfar)
+        else:
+            for sign in (-1,1):
+                foot=x+sign*span*.73
+                crest=257+(j%2)*20
+                path(l,[(foot-17,95),(foot,crest),(foot+17,95)],3,12,-3,-600,gfar)
+                for k in range(4):
+                    h=114+k*27
+                    l.line(foot-13+k*2,h,foot+11-k*2,h+23,1.3,14,-3,-598,gfar)
+            sail=bezier((x-span*.73,crest),(x-span*.35,192),(x+.25*span,187),(x+.73*span,crest),16)
+            l.poly(sail+[(x+span*.25,242),(x-span*.22,233)],11,-3,-607,gfar)
+            path(l,sail,1.8,14,-3,-601,gfar)
+    step=half*2/5
+    for i in range(5):
+        u=x-half+(i+.5)*step
+        sill=21+(j%3)*4
+        crown=sill+(27,38,51,62,33,44)[act]+8*math.cos(i*.8+j)
+        w=18+(i+j)%3*3
+        pane=[(u-w,sill),(u-w,crown-12),(u,crown),(u+w,crown-12),(u+w,sill)]
+        l.poly(pane,13,-3,-205)
+        inside=[(u+(px-u)*.74,sill+3+(py-sill)*.82) for px,py in pane]
+        l.poly(inside,28,-3,-204)
+        l.line(u,sill,u,crown-4,2,13,-3,-203)
+        l.line(u-w,sill+11,u+w,sill+11,2,13,-3,-203)
+        if act in (2,4):
+            for dy in (4,18,23):
+                l.line(u-w,sill+dy,u+w,sill+dy+3,2,13,-3,-202)
+
+
 def build(l,score):
     l.fx_rigs=[]
     for act,(a,b) in enumerate(zip(score.xbounds,score.xbounds[1:])):
@@ -448,6 +521,7 @@ def build(l,score):
             x=a+(j+.5)*(b-a)/n
             s=(.86,1.13,.76,1.02,.93)[j%5]
             flip=1 if j%2 else -1
+            works(l,x,s,j,act,(b-a)/(2*n))
             if act==0:
                 glasshouse(l,x,67,s,j%3)
                 mulberry(l,x+135,68,s*.85,flip)
@@ -462,12 +536,12 @@ def build(l,score):
                 cocoon(l,x+133,212,.63,act)
                 if j%3==1: worm(l,x-123,105,.76)
             elif act==3:
-                lightline(l,x-218,x+218,275,36,act,4,j)
+                lightline(l,x-(b-a)/(2*n),x+(b-a)/(2*n),275,36,act,4,j)
                 if j%2==0: moonbridge(l,x,77,s)
                 else: lantern(l,x,148,s*1.48,act,j)
             elif act==4:
                 kiln(l,x,58,s,j%2)
-                smoke(l,x,161,s,act,flip)
+                smoke(l,x-5*s,58+(151 if j%2 else 131)*s,s,act,flip)
                 if j%3==1: moth(l,x+119,211,.40,act,j)
             else:
                 spray(l,x+100,83,s,flip)
