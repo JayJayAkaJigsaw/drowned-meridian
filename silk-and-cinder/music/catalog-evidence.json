@@ -1,0 +1,37 @@
+{
+  "catalog_url": "https://geometrydashfiles.b-cdn.net/music/musiclibrary.dat",
+  "media_url": "https://geometrydashfiles.b-cdn.net/music/10008836.ogg",
+  "catalog_revision": 114,
+  "catalog_sha256": "0f2a5e0d7920cb4c01f4fb5faae0d6d29527ffd17cf46aeaab6e27bee840ff88",
+  "song_record": [
+    "10008836",
+    "Electric Butterfly",
+    "10002663",
+    "5990493",
+    "289",
+    ".35."
+  ],
+  "artist_record": [
+    "10002663",
+    "t+pazolite",
+    "http%3A%2F%2Fc-h-s.me",
+    "UCAfQ5CojppHVIiLwuRDBzTg"
+  ],
+  "tags": [
+    "Electronic"
+  ],
+  "audio_sha256": "788a137dd8f49aba051bc2e994b093a489d37148339d630e671f9461d0d33bed",
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "vorbis",
+      "sample_rate": "44100",
+      "channels": 2
+    }
+  ],
+  "format": {
+    "duration": "288.920590",
+    "size": "5990493"
+  }
+}
